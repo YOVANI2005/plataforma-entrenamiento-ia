@@ -7,6 +7,7 @@ Repositorio mantenido por Cesar Yovany Rua Quiñones y Diego Alexander Cuero Cas
 
 El estudiante resuelve retos de programación con un tutor de IA que lo guía (pistas escalonadas, análisis de su consulta, refactorización guiada y modo libre con contexto) pero no le entrega el código. La solución se evalúa con casos de prueba en un entorno aislado.
 
+Diego Alexander Cuero Castillo – Responsable de actividades relacionadas con la base de datos, pruebas funcionales y validación del funcionamiento de la plataforma de entrenamiento con inteligencia artificial.
 ## Qué trae cada carpeta
 
 | Carpeta | Contenido |

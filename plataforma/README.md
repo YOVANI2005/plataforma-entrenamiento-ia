@@ -3,6 +3,8 @@
 Trabajo de Grado I · Ingeniería de Sistemas · UNIAJC (Cali).
 Autores: Diego Alexander Cuero Castillo y Cesar Yovany Rua Quiñones.
 
+Repositorio mantenido por Cesar Yovany Rua Quiñones y Diego Alexander Cuero Castillo.
+
 El estudiante resuelve retos de programación con un tutor de IA que lo guía (pistas escalonadas, análisis de su consulta, refactorización guiada y modo libre con contexto) pero no le entrega el código. La solución se evalúa con casos de prueba en un entorno aislado.
 
 ## Qué trae cada carpeta

@@ -1,0 +1,14 @@
+stateDiagram-v2
+  direction TB
+  [*] --> Enviado: el estudiante envía su código
+  Enviado --> Validando: validación de tamaño y patrones prohibidos
+  Validando --> Rechazado: usa un recurso prohibido
+  Validando --> Ejecutando: código aceptado
+  Ejecutando --> Rechazado: error de carga, tiempo excedido o pruebas fallidas
+  Ejecutando --> Aprobado: todas las pruebas pasan
+  Aprobado --> [*]
+  Rechazado --> [*]
+  note right of Aprobado
+    Estado final guardado en intentos_solucion.estado
+    ("En Revisión" queda reservado para evaluación diferida)
+  end note

@@ -1,0 +1,18 @@
+flowchart TD
+  INICIO([Inicio]) --> SES{¿Tiene sesión?}
+  SES -- No --> P02["P-02 Iniciar sesión"]
+  P02 -- "¿Primera vez?" --> P01["P-01 Registro<br/>(acepta Ley 1581)"]
+  P01 -- "cuenta creada" --> P03
+  P02 -- "credenciales válidas" --> P03
+  SES -- Sí --> P03["P-03 Catálogo de retos<br/>(filtrar y buscar)"]
+  P03 -- "elige un reto" --> P04["P-04 Reto<br/>enunciado · editor · tutor IA"]
+  P04 -- "Pedir pista" --> P04
+  P04 -- "Evaluar mi solución" --> RES["Resultado por caso<br/>+ retroalimentación"]
+  RES -- "mejorar" --> P04
+  P04 -- "Refactorización guiada" --> P04
+  P03 --> P05["P-05 Modo libre"]
+  P03 --> P06["P-06 Historial"]
+  P03 --> P07["P-07 Mi progreso<br/>(ver detalle de intentos)"]
+  P03 --> P08["P-08 Perfil"]
+  P07 -- "reintentar reto" --> P04
+  P08 -- "Cerrar sesión" --> P02

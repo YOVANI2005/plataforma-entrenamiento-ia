@@ -1,0 +1,29 @@
+sequenceDiagram
+  actor E as Estudiante
+  participant F as Frontend (React)
+  participant B as Backend (Express)
+  participant D as MySQL
+  Note over E,D: CU-01 Registrarse
+  E->>F: Completa nombre, correo, contraseña y acepta el tratamiento de datos
+  F->>B: POST /api/auth/registro (JSON, asíncrono)
+  B->>B: Valida campos, dominio @uniajc.edu.co y consentimiento (Ley 1581)
+  B->>D: SELECT usuario por correo
+  D-->>B: sin resultados
+  B->>B: Cifra la contraseña con scrypt
+  B->>D: INSERT usuarios (consentimiento_datos = 1)
+  D-->>B: id_usuario
+  B-->>F: 201 {usuario, token JWT}
+  F->>F: Guarda la sesión y abre el catálogo
+  Note over E,D: CU-02 Iniciar sesión
+  E->>F: Ingresa correo y contraseña
+  F->>B: POST /api/auth/login
+  B->>B: Limitador: máximo 5 intentos por 15 min (429 si se supera)
+  B->>D: SELECT usuario por correo
+  D-->>B: usuario + password_hash
+  B->>B: Verifica la contraseña (tiempo constante)
+  alt credenciales válidas
+    B->>D: UPDATE ultimo_acceso
+    B-->>F: 200 {usuario, token JWT}
+  else credenciales inválidas
+    B-->>F: 401 mensaje genérico
+  end

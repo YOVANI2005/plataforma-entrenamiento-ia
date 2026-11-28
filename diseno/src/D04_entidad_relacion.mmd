@@ -1,0 +1,61 @@
+erDiagram
+  usuarios ||--o{ intentos_solucion : "realiza"
+  retos ||--o{ intentos_solucion : "recibe"
+  usuarios ||--o{ interacciones_ia : "consulta"
+  retos |o--o{ interacciones_ia : "contextualiza (NULL en modo libre)"
+  intentos_solucion ||--o| evaluaciones_progreso : "genera"
+
+  usuarios {
+    int id_usuario PK
+    varchar nombre_completo
+    varchar correo_inst UK
+    varchar password_hash
+    tinyint consentimiento_datos
+    timestamp fecha_consentimiento
+    enum estado
+    timestamp fecha_registro
+    timestamp ultimo_acceso
+  }
+  retos {
+    int id_reto PK
+    varchar titulo UK
+    text enunciado
+    enum nivel_dificultad
+    varchar lenguaje
+    varchar funcion_objetivo
+    text contexto_rag
+    json casos_prueba
+    json patrones_prohibidos
+    tinyint activo
+    timestamp fecha_creacion
+  }
+  intentos_solucion {
+    int id_intento PK
+    int id_usuario FK
+    int id_reto FK
+    text codigo_enviado
+    varchar lenguaje
+    enum estado
+    int pruebas_pasadas
+    int pruebas_totales
+    text detalle_ejecucion
+    timestamp fecha_envio
+  }
+  interacciones_ia {
+    int id_interaccion PK
+    int id_usuario FK
+    int id_reto FK
+    enum tipo
+    text prompt_estudiante
+    text respuesta_ia
+    tinyint filtrada
+    varchar proveedor
+    timestamp fecha_interaccion
+  }
+  evaluaciones_progreso {
+    int id_evaluacion PK
+    int id_intento FK
+    decimal puntaje
+    text retroalimentacion_ia
+    timestamp fecha_evaluacion
+  }

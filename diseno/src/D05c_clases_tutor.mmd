@@ -1,0 +1,43 @@
+classDiagram
+  direction LR
+  class TutorService {
+    +pedirPista(usuario, idReto, cuerpo)
+    +refactorizar(usuario, idReto, cuerpo)
+    +conversarLibre(usuario, cuerpo)
+    +retroalimentar(usuario, reto, codigo, resumen)
+  }
+  class EvaluadorService {
+    +enviarIntento(usuario, idReto, cuerpo)
+  }
+  class ConstructorPrompt {
+    +construirMensajes(datos)
+    +palabrasClave(texto)
+  }
+  class GuardaPedagogica {
+    +aplicarGuarda(texto)
+  }
+  class AnalisisPrompt {
+    +analizarPrompt(prompt)
+  }
+  class Limitador {
+    +consumir(clave)
+    +reiniciar(clave)
+  }
+  class LlmClient {
+    <<interface>>
+    +completar(system, mensajes, meta) texto
+  }
+  class LlmMock
+  class LlmOpenAICompat
+  class EjecutorCodigo {
+    +ejecutar(codigo, funcion, casos)
+  }
+  TutorService --> ConstructorPrompt
+  TutorService --> GuardaPedagogica
+  TutorService --> AnalisisPrompt
+  TutorService --> Limitador
+  TutorService --> LlmClient
+  LlmClient <|.. LlmMock
+  LlmClient <|.. LlmOpenAICompat
+  EvaluadorService --> EjecutorCodigo
+  EvaluadorService --> TutorService

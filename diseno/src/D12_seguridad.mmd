@@ -1,0 +1,19 @@
+flowchart TB
+  subgraph NO["Zona no confiable"]
+    EST["Navegador del estudiante"]
+  end
+  subgraph APP["Zona de aplicación"]
+    C1["Despachador<br/>• JWT HS256 con expiración<br/>• límite de login (5 / 15 min)<br/>• validación de entradas<br/>• cabeceras de seguridad y CORS"]
+    C2["Servicios<br/>• consulta por usuario (sin acceso cruzado)<br/>• límite al tutor (20 / 10 min)<br/>• guarda pedagógica"]
+    C3["Evaluador aislado<br/>• sin archivos, red ni procesos<br/>• 3 s y 64 MB<br/>• eval y new Function bloqueados"]
+  end
+  subgraph DAT["Zona de datos"]
+    C4[("MySQL<br/>• cuenta tdg_api sin DELETE/DDL<br/>• SQL parametrizado<br/>• contraseñas con scrypt<br/>• anonimización (Ley 1581)")]
+  end
+  subgraph EXT["Proveedor de IA"]
+    C5["LLM<br/>• solo se envía la consulta, el código y el contexto del reto<br/>• nunca nombre ni correo"]
+  end
+  EST -- "HTTPS" --> C1 --> C2
+  C2 --> C3
+  C2 -- "SQL" --> C4
+  C2 -- "HTTPS + clave en .env" --> C5

@@ -1,0 +1,30 @@
+sequenceDiagram
+  actor E as Estudiante
+  participant F as Frontend (React)
+  participant B as Backend (Express)
+  participant D as MySQL
+  participant IA as Servicio IA (LLM)
+  Note over E,IA: CU-05 Solicitar pista (flujo asíncrono con RAG)
+  E->>F: Escribe su consulta y pulsa "Pedir pista"
+  F->>B: POST /api/retos/:id/pista {prompt, codigo}
+  Note right of F: La interfaz sigue activa y muestra "El tutor está pensando"
+  B->>B: Verifica el token JWT y el límite de consultas (20 por 10 min)
+  B->>D: SELECT reto (enunciado + contexto_rag)
+  D-->>B: reto con contexto técnico (RAG)
+  B->>D: SELECT COUNT pistas previas del estudiante en el reto
+  D-->>B: n
+  B->>B: Nivel de pista = min(3, n + 1) y análisis de la calidad del prompt
+  B->>B: Construye el prompt: reglas + contexto RAG + consulta delimitada
+  B->>IA: POST chat/completions (HTTPS, tiempo límite 20 s)
+  alt el servicio responde
+    IA-->>B: pista orientadora
+    B->>B: Guarda pedagógica: elimina cualquier código plano
+    B->>D: INSERT interacciones_ia (tipo Pista, filtrada, proveedor)
+    D-->>B: id_interaccion
+    B-->>F: 200 {respuesta, nivel_pista, analisis_prompt}
+    F-->>E: Muestra la pista y los consejos para mejorar su consulta
+  else error o tiempo agotado
+    IA--xB: fallo
+    B-->>F: 503 IA_NO_DISPONIBLE (no se guarda nada a medias)
+    F-->>E: Mensaje claro y opción de reintentar
+  end

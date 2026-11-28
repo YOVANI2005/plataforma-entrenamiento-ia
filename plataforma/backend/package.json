@@ -1,0 +1,19 @@
+{
+  "name": "plataforma-entrenamiento-ia-backend",
+  "version": "0.3.0",
+  "description": "API REST (Node.js/Express) de la plataforma de entrenamiento en desarrollo de software asistido por IA - UNIAJC",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test --test-reporter=spec \"test/*.test.js\"",
+    "seed:sql": "node scripts/generar-seed.js",
+    "seed:usuarios": "node scripts/seed-usuarios.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mysql2": "^3.11.5"
+  }
+}

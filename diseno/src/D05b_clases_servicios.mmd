@@ -1,0 +1,45 @@
+classDiagram
+  direction LR
+  class Despachador {
+    +manejar(peticion) respuesta
+  }
+  class AuthService {
+    +registrar(cuerpo)
+    +iniciarSesion(cuerpo, ip)
+    +autenticar(token)
+  }
+  class UsuarioService {
+    +perfil(usuario)
+    +actualizar(usuario, cuerpo)
+    +cambiarClave(usuario, cuerpo)
+  }
+  class RetoService {
+    +listar(consulta)
+    +obtener(id)
+  }
+  class TutorService
+  class EvaluadorService
+  class ProgresoService {
+    +historial(usuario, consulta)
+    +progreso(usuario)
+    +detalleIntento(usuario, id)
+  }
+  class Repositorios {
+    usuarios
+    retos
+    intentos
+    interacciones
+    evaluaciones
+  }
+  Despachador --> AuthService
+  Despachador --> UsuarioService
+  Despachador --> RetoService
+  Despachador --> TutorService
+  Despachador --> EvaluadorService
+  Despachador --> ProgresoService
+  AuthService --> Repositorios
+  UsuarioService --> Repositorios
+  RetoService --> Repositorios
+  TutorService --> Repositorios
+  EvaluadorService --> Repositorios
+  ProgresoService --> Repositorios

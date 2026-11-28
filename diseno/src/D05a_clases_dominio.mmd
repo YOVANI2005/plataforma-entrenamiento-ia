@@ -1,0 +1,49 @@
+classDiagram
+  direction LR
+  class Usuario {
+    +int id_usuario
+    +string nombre_completo
+    +string correo_inst
+    +string estado
+    +bool consentimiento_datos
+  }
+  class Reto {
+    +int id_reto
+    +string titulo
+    +string enunciado
+    +string nivel_dificultad
+    +string funcion_objetivo
+    +string contexto_rag
+    +CasoPrueba[] casos_prueba
+    +string[] patrones_prohibidos
+  }
+  class CasoPrueba {
+    +any[] args
+    +any esperado
+  }
+  class IntentoSolucion {
+    +int id_intento
+    +string codigo_enviado
+    +string estado
+    +int pruebas_pasadas
+    +int pruebas_totales
+  }
+  class Evaluacion {
+    +int id_evaluacion
+    +decimal puntaje
+    +string retroalimentacion_ia
+  }
+  class InteraccionIA {
+    +int id_interaccion
+    +string tipo
+    +string prompt_estudiante
+    +string respuesta_ia
+    +bool filtrada
+    +string proveedor
+  }
+  Usuario "1" --> "0..*" IntentoSolucion : realiza
+  Reto "1" --> "0..*" IntentoSolucion : recibe
+  IntentoSolucion "1" --> "0..1" Evaluacion : genera
+  Usuario "1" --> "0..*" InteraccionIA : consulta
+  Reto "0..1" --> "0..*" InteraccionIA : contextualiza
+  Reto "1" *-- "1..*" CasoPrueba : contiene

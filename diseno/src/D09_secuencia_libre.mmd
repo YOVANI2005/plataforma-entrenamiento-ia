@@ -1,0 +1,20 @@
+sequenceDiagram
+  actor E as Estudiante
+  participant F as Frontend (React)
+  participant B as Backend (Express)
+  participant D as MySQL
+  participant IA as Servicio IA (LLM)
+  Note over E,IA: CU-09 Modo libre (sin reto) con recuperación de contexto RAG
+  E->>F: Escribe una pregunta de programación
+  F->>B: POST /api/libre/mensajes {mensaje}
+  B->>D: SELECT últimas 4 interacciones libres (hilo de conversación)
+  D-->>B: historial
+  B->>B: Extrae palabras clave del mensaje
+  B->>D: SELECT titulo, contexto_rag de retos que coinciden (RAG)
+  D-->>B: fragmentos de contexto
+  B->>IA: Reglas + historial + contexto recuperado + mensaje
+  IA-->>B: respuesta orientadora
+  B->>B: Guarda pedagógica y análisis de la consulta
+  B->>D: INSERT interacciones_ia (tipo Libre, id_reto NULL)
+  B-->>F: 200 {respuesta, analisis_prompt, contexto_usado}
+  F-->>E: Muestra la respuesta y qué temas se usaron como contexto

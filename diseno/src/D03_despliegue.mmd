@@ -1,0 +1,20 @@
+flowchart TB
+  subgraph PC["Dispositivo del estudiante"]
+    NAV["Navegador web<br/>(Chrome · Edge · Firefox)<br/>SPA React"]
+  end
+  subgraph SRV["Servidor de aplicación (Linux)"]
+    NODE["Node.js 22 + Express<br/>API REST :3000<br/>sirve el build de React"]
+    SAND["Proceso hijo aislado<br/>(--permission · sin red · 64 MB · 3 s)<br/>ejecuta el código del estudiante"]
+    ENV[".env (secretos)<br/>JWT_SECRET · DB_PASSWORD · LLM_API_KEY"]
+    NODE -- "spawn por cada evaluación" --> SAND
+    NODE --- ENV
+  end
+  subgraph BD["Servidor de base de datos"]
+    MYSQL[("MySQL 8.0<br/>uniajc_ia_training<br/>cuentas: tdg_api · tdg_lectura · tdg_admin")]
+  end
+  subgraph EXT["Internet"]
+    LLM(["Servicio LLM<br/>chat completions"])
+  end
+  NAV -- "HTTPS 443 (proxy inverso)" --> NODE
+  NODE -- "TCP 3306 · red privada · cuenta tdg_api" --> MYSQL
+  NODE -- "HTTPS · clave de API" --> LLM

@@ -1,0 +1,33 @@
+flowchart TB
+  subgraph CLIENTE["Capa de presentación · Navegador del estudiante"]
+    C01["<b>C-01 SPA React</b><br/>8 pantallas P-01…P-08<br/>cliente API (api.js)"]
+  end
+  subgraph SERVIDOR["Capa de lógica de negocio · Node.js + Express (C-02 API REST)"]
+    DESP["Despachador HTTP<br/>rutas EP-01…EP-15 · CORS · cabeceras de seguridad<br/>validación · manejo de errores"]
+    C03["<b>C-03 Autenticación</b><br/>registro · login · JWT<br/>límite de intentos"]
+    C04["<b>C-04 Retos</b><br/>catálogo · detalle"]
+    C05["<b>C-05 Evaluador de código</b><br/>proceso aislado + tiempo límite"]
+    C06["<b>C-06 Tutor IA</b><br/>RAG · constructor de prompt<br/>guarda pedagógica · análisis de prompt"]
+    C10["<b>C-10 Progreso e historial</b>"]
+    C07["<b>C-07 Adaptador LLM</b><br/>mock · compatible con OpenAI"]
+    C08["<b>C-08 Repositorios</b><br/>único lugar con SQL"]
+    DESP --> C03 & C04 & C05
+    DESP --> C06 & C10
+    C03 ~~~ C06
+    C05 ~~~ C10
+    C06 --> C07
+    C03 & C04 & C05 & C06 & C10 --> C08
+  end
+  subgraph DATOS["Capa de persistencia"]
+    C09[("<b>C-09 MySQL 8</b><br/>5 tablas + vista")]
+  end
+  IA(["Servicio de IA externo (LLM)<br/>HTTPS · API REST"])
+  C01 -- "HTTPS · JSON asíncrono" --> DESP
+  C08 -- "SQL parametrizado" --> C09
+  C07 -- "HTTPS · prompt + contexto RAG" --> IA
+  classDef c fill:#e8f0fb,stroke:#1f4e8c;
+  classDef d fill:#eef7f0,stroke:#2d7a46;
+  classDef e fill:#fff7e0,stroke:#b58900;
+  class C01,DESP,C03,C04,C05,C06,C10,C07,C08 c
+  class C09 d
+  class IA e

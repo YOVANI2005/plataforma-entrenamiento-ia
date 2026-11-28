@@ -1,0 +1,30 @@
+sequenceDiagram
+  actor E as Estudiante
+  participant F as Frontend (React)
+  participant B as Backend (Express)
+  participant X as Proceso aislado
+  participant D as MySQL
+  participant IA as Servicio IA (LLM)
+  Note over E,IA: CU-06 Enviar solución y CU-07 Evaluar intento
+  E->>F: Escribe su código y pulsa "Evaluar mi solución"
+  F->>B: POST /api/retos/:id/intentos {codigo}
+  B->>D: SELECT reto (casos_prueba, patrones_prohibidos)
+  D-->>B: reto
+  B->>B: Valida tamaño del código y revisa patrones prohibidos
+  B->>X: Lanza proceso hijo (sin permisos, 3 s, 64 MB) con código + casos
+  X->>X: Ejecuta cada caso en un contexto sin require, process ni eval
+  X-->>B: resultados por caso (pasa / error)
+  B->>B: Calcula puntaje = 5 x pasadas / totales y estado
+  B->>IA: Resumen de resultados + contexto RAG para retroalimentar
+  alt IA disponible
+    IA-->>B: retroalimentación pedagógica
+  else IA no disponible
+    B->>B: Usa mensaje de respaldo (el intento no se pierde)
+  end
+  B->>D: BEGIN
+  B->>D: INSERT intentos_solucion
+  B->>D: INSERT evaluaciones_progreso
+  B->>D: INSERT interacciones_ia (tipo Evaluacion)
+  B->>D: COMMIT
+  B-->>F: 201 {estado, puntaje, casos, retroalimentación}
+  F-->>E: Muestra resultado por caso y mensaje del tutor
